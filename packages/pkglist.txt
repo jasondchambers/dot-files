@@ -44,6 +44,9 @@ dmidecode
 dmraid
 dms-shell
 dnsmasq
+docker
+docker-buildx
+docker-compose
 dolphin
 dosfstools
 duf

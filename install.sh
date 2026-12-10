@@ -7,7 +7,7 @@
 #
 # Components: packages utils ghostty zsh starship nvim git lazygit
 #             herdr hypr hammerspoon karabiner uv nvm tv fzf_git eza television
-#             dms noctalia applications xdg_terminals audio_player sddm language_servers clang
+#             dms noctalia applications xdg_terminals audio_player docker sddm language_servers clang
 
 set -eu
 
@@ -598,6 +598,28 @@ install_language_servers() {
   echo ""
 }
 
+# ── docker ────────────────────────────────────────────────────────────────────
+install_docker() {
+  echo -ne "Installing docker..."
+  case "$OS" in
+  cachyos)
+    echo ""
+    # Listed in packages/pkglist.txt; install just these here
+    paru -S --needed --noconfirm docker docker-compose docker-buildx
+    # Socket activation: the daemon starts on first use instead of at boot
+    sudo systemctl enable --now docker.socket
+    if ! id -nG "$USER" | grep -qw docker; then
+      sudo usermod -aG docker "$USER"
+      echo -ne "  added $USER to the docker group (log out/in, or run 'newgrp docker', to use docker without sudo)"
+    fi
+    ;;
+  *)
+    echo -ne "skipping (CachyOS only)"
+    ;;
+  esac
+  echo ""
+}
+
 # ── fzf-git ───────────────────────────────────────────────────────────────────
 install_fzf_git() {
   echo -ne "Cloning fzf-git..."
@@ -642,6 +664,7 @@ run() {
   applications) configure_applications ;;
   xdg_terminals) configure_xdg_terminals ;;
   audio_player) configure_audio_player ;;
+  docker) install_docker ;;
   sddm) configure_sddm ;;
   language_servers) install_language_servers ;;
   clang) configure_clang ;;
@@ -653,7 +676,7 @@ run() {
 }
 
 main() {
-  local all="packages utils ghostty herdr zsh starship nvim git lazygit hypr hammerspoon karabiner uv nvm tv fzf_git eza television dms noctalia applications xdg_terminals audio_player sddm language_servers clang"
+  local all="packages utils ghostty herdr zsh starship nvim git lazygit hypr hammerspoon karabiner uv nvm tv fzf_git eza television dms noctalia applications xdg_terminals audio_player docker sddm language_servers clang"
   local -a components
   if [ "$#" -eq 0 ]; then
     components=($all)

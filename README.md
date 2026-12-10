@@ -68,6 +68,7 @@ chmod +x install.sh
 | applications | `~/.local/share/applications/` (Lock Screen, Logout, Restart, Shutdown launcher entries) | — | ✓ |
 | xdg_terminals | `~/.config/xdg-terminals.list` (Ghostty as default terminal for `xdg-terminal-exec`) | — | ✓ |
 | audio_player | [Amberol](https://gitlab.gnome.org/World/amberol) as the default app for audio files (via `xdg-mime`) | — | ✓ |
+| docker | Docker Engine, Compose and Buildx; enables `docker.socket` and adds you to the `docker` group | — | ✓ |
 | sddm | [Astronaut](https://github.com/Keyitdev/sddm-astronaut-theme) login theme via `/etc/sddm.conf.d/theme.conf` (copied with `sudo`) | — | ✓ |
 | language_servers | `bash-language-server` (pacman, CachyOS only), `basedpyright`, `typescript-language-server` | ✓ | ✓ |
 | clang | `~/.clang-format` + clangd's global config | ✓ | ✓ |
